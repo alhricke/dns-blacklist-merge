@@ -3,10 +3,16 @@ concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 on:
   schedule:
-    - cron: '23 */12 * * *'
+    # 北京时间 06:00 / 18:00 各跑一次
+    - cron: '0 6,18'
   workflow_dispatch:
+
+timezone: "Asia/Shanghai"
 
 jobs:
   build:

@@ -1,3 +1,5 @@
+from datetime import datetime
+
 import requests
 
 def fetch_list(url):
@@ -34,10 +36,13 @@ def main():
 
     total = len(unique_rules)
     print(f"🎉 合并完成，共 {total} 条唯一规则")
+    # 规则文件更新时间，精确到秒
+    stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     with open("merged_blacklist.txt","w",encoding="utf-8") as f:
-        # 文件标题与统计数量注释
-        f.write("!Title:dns-blacklist-merge\n")
+        # 文件标题、规则数量与更新时间注释，统一 "! 键: 值" 格式
+        f.write("! Title: dns-blacklist-merge\n")
         f.write(f"! Count: {total}\n")
+        f.write(f"! Time: {stamp}\n")
         for rule in sorted(unique_rules):
             f.write(rule + "\n")
 
