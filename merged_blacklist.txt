@@ -1,6 +1,6 @@
 ! Title: dns-blacklist-merge
 ! Count: 293230
-! Time: 2026-12-06 02:37:06
+! Time: 2026-12-06 10:58:22
 *-ad.sm.cn*
 *-ad.video.yximgs.com*
 *-ad.wtzw.com*
